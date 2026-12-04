@@ -1,0 +1,240 @@
+{
+  "v": 11,
+  "name": "Service Center API",
+  "folders": [
+    {
+      "v": 11,
+      "name": "Клиенты",
+      "folders": [],
+      "requests": [
+        {
+          "v": "16",
+          "name": "Список клиентов",
+          "method": "GET",
+          "endpoint": "<<base_url>>/api/clients",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "16",
+          "name": "Создать клиента",
+          "method": "POST",
+          "endpoint": "<<base_url>>/api/clients",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"full_name\": \"Смирнов Алексей Игоревич\",\n  \"phone\": \"89009998877\",\n  \"email\": \"smirnov@example.com\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {}
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "variables": []
+    },
+    {
+      "v": 11,
+      "name": "Заявки",
+      "folders": [],
+      "requests": [
+        {
+          "v": "16",
+          "name": "Список всех заявок",
+          "method": "GET",
+          "endpoint": "<<base_url>>/api/requests",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "16",
+          "name": "Список заявок (фильтры и сортировка)",
+          "method": "GET",
+          "endpoint": "<<base_url>>/api/requests",
+          "params": [
+            {
+              "key": "status_id",
+              "value": "1",
+              "active": true,
+              "description": ""
+            },
+            {
+              "key": "date_from",
+              "value": "2025-11-01",
+              "active": true,
+              "description": ""
+            },
+            {
+              "key": "date_to",
+              "value": "2026-12-31",
+              "active": true,
+              "description": ""
+            },
+            {
+              "key": "sort",
+              "value": "-date",
+              "active": true,
+              "description": ""
+            }
+          ],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "16",
+          "name": "Создать заявку",
+          "method": "POST",
+          "endpoint": "<<base_url>>/api/requests",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"client_id\": 1,\n  \"device_id\": 2,\n  \"description\": \"Не заряжается от сети\",\n  \"warranty\": true\n}"
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "16",
+          "name": "Назначить исполнителя",
+          "method": "PUT",
+          "endpoint": "<<base_url>>/api/requests/5",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"executor_id\": 2\n}"
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "16",
+          "name": "Изменить статус заявки",
+          "method": "POST",
+          "endpoint": "<<base_url>>/api/requests/5/status",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"status_id\": 2\n}"
+          },
+          "requestVariables": [],
+          "responses": {}
+        },
+        {
+          "v": "16",
+          "name": "Экспорт отчёта в CSV",
+          "method": "GET",
+          "endpoint": "<<base_url>>/api/requests/export",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {}
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "variables": []
+    }
+  ],
+  "requests": [],
+  "auth": {
+    "authType": "api-key",
+    "authActive": true,
+    "key": "X-API-KEY",
+    "value": "<<api_key>>",
+    "addTo": "HEADERS"
+  },
+  "headers": [],
+  "variables": [
+    {
+      "key": "base_url",
+      "initialValue": "http://127.0.0.1:5000",
+      "currentValue": "http://127.0.0.1:5000",
+      "secret": false
+    },
+    {
+      "key": "api_key",
+      "initialValue": "secret-key-123",
+      "currentValue": "secret-key-123",
+      "secret": true
+    }
+  ]
+}

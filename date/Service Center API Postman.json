@@ -1,0 +1,221 @@
+{
+  "info": {
+    "name": "Service Center API",
+    "description": "Коллекция для тестирования API учёта заявок сервисного центра",
+    "schema": "https://getpostman.com"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "{{api_key}}",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "X-API-KEY",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "secret-key-123",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Клиенты",
+      "item": [
+        {
+          "name": "Список клиентов",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/clients",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clients"]
+            }
+          }
+        },
+        {
+          "name": "Создать клиента",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Смирнов Алексей Игоревич\",\n  \"phone\": \"89009998877\",\n  \"email\": \"smirnov@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/clients",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clients"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Заявки",
+      "item": [
+        {
+          "name": "Список всех заявок",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/requests",
+              "host": ["{{base_url}}"],
+              "path": ["api", "requests"]
+            }
+          }
+        },
+        {
+          "name": "Список заявок (с фильтрами и сортировкой)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/requests?status_id=1&date_from=2025-11-01&date_to=2026-12-31&sort=-date",
+              "host": ["{{base_url}}"],
+              "path": ["api", "requests"],
+              "query": [
+                {
+                  "key": "status_id",
+                  "value": "1"
+                },
+                {
+                  "key": "date_from",
+                  "value": "2025-11-01"
+                },
+                {
+                  "key": "date_to",
+                  "value": "2026-12-31"
+                },
+                {
+                  "key": "sort",
+                  "value": "-date"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Создать заявку",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 1,\n  \"device_id\": 2,\n  \"description\": \"Не заряжается от сети\",\n  \"warranty\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/requests",
+              "host": ["{{base_url}}"],
+              "path": ["api", "requests"]
+            }
+          }
+        },
+        {
+          "name": "Назначить исполнителя",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"executor_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/requests/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "requests", "5"]
+            }
+          }
+        },
+        {
+          "name": "Изменить статус заявки",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/requests/5/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "requests", "5", "status"]
+            }
+          }
+        },
+        {
+          "name": "Экспорт отчёта в CSV",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/requests/export",
+              "host": ["{{base_url}}"],
+              "path": ["api", "requests", "export"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@ DB_CONFIG = {
     "port": int(os.getenv("DB_PORT", 5432)),
     "dbname": os.getenv("DB_NAME", "service_center"),
     "user": os.getenv("DB_USER", "postgres"),
-    "password": os.getenv("DB_PASSWORD", ""),
+    "password": os.getenv("DB_PASSWORD", "postgres"),
 }
 
 API_KEY = os.getenv("API_KEY", "secret-key-123")
@@ -28,7 +28,7 @@ def get_conn():
 def error(text, code=400):
     return jsonify({"error": text}), code
 
-
+## Требует ключ X-API-KEY
 def check_api_key():
     provided = request.headers.get("X-API-KEY") or ""
     return secrets.compare_digest(provided, API_KEY)
